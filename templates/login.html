@@ -32,10 +32,13 @@
                         Ingresar
                     </button>
                 </form>
-
+                     
+                
                 <hr class="my-4">
                 <div class="text-center">
-                    <a href="{% url 'password_reset' %}" class="text-decoration-none small text-secondary d-block mb-2"  style="color: #0a0a0a; font-size: 0.85rem; margin: 0; font-weight: bold;"></a>¿Olvidaste tu contraseña?</a>
+                    <div class="text-center mt-3">
+                      <a href="{% url 'password_reset' %}" class="small text-muted text-decoration-none"> ¿Olvidaste tu contraseña? </a>
+                       </div>
                     <p class="small" style="color:#888;">¿Eres nuevo? <a href="{% url 'registro' %}" class="fw-bold" style="color: #000000; text-decoration: none;">👉Regístrate aquí. </a></p>
                 </div>
             </div>

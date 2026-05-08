@@ -5,22 +5,24 @@
     <div class="col-md-5 col-lg-4">
         <div class="card border-0 shadow-lg p-4" style="border-radius: 20px; background-color: #ffffff;">
             <div class="card-body">
-                <h3 class="text-center fw-bold mb-4" style="color: #2d3436; letter-spacing: -1px;">Crear Cuenta</h3>
+                <h3 class="text-center fw-bold mb-4" style="color: #030303; letter-spacing: -1px;">Crear Cuenta</h3>
                 
                 <form method="POST">
                     {% csrf_token %}
                     
                     {% for field in form %}
                     <div class="mb-3">
-                        <label class="form-label small fw-bold" style="color: #555;">
+                        <label class="form-label small fw-bold" style="color: #080808;">
                             {% if field.name == 'username' %} 
-                                Nombre Completo
+                                Nombre Completo 👤
+                            {% elif field.name == 'documento' %}
+                                Documento 🪪
                             {% elif field.name == 'email' %}
-                                Documento
+                                Correo Electrónico 📧
                             {% elif field.name == 'password1' %}
-                                Contraseña
+                                Contraseña 🔐
                             {% elif field.name == 'password2' %}
-                                Confirmar Contraseña
+                                Confirmar Contraseña 🔓
                             {% else %}
                                 {{ field.label }}
                             {% endif %}
@@ -30,8 +32,18 @@
                                name="{{ field.name }}" 
                                class="form-control" 
                                style="background-color: #f8f9fa; border-radius: 10px; border: 1px solid #eee;"
-                               placeholder="Ingrese su {% if field.name == 'username' %}nombre{% elif field.name == 'email' %}documento{% else %}clave{% endif %}"
+                               placeholder="Ingrese su {% if field.name == 'username' %}nombre{% elif field.name == 'email' %}correo{% elif field.name == 'documento' %}documento{% else %}clave{% endif %}"
                                required>
+
+                        {% if field.help_text %}
+                            <div class="form-text small" style="font-size: 0.75rem;">{{ field.help_text }}</div>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            {% for error in field.errors %}
+                                <div class="text-danger small fw-bold mt-1" style="font-size: 0.75rem;">{{ error }}</div>
+                            {% endfor %}
+                        {% endif %}
                     </div>
                     {% endfor %}
 
@@ -39,6 +51,7 @@
                             style="background-color: #157347; color: white; border-radius: 10px; border: none; font-weight: bold;">
                         Registrarse
                     </button>
+                   
                 </form>
 
                 <div class="text-center mt-4">

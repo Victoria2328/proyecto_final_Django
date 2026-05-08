@@ -47,6 +47,13 @@ INSTALLED_APPS = [
 ]
 AUTH_USER_MODEL = 'usuarios.Usuario'
 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'vhuertasortiz@gmail.com'  # Tu cuenta de Gmail
+EMAIL_HOST_PASSWORD = 'hggs llcl gcjb llun'
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
